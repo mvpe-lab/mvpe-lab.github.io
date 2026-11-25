@@ -346,28 +346,27 @@ a:hover {
   margin-bottom: 0.9rem;
 }
 
-/* Team members: one row per person, photo left, details right */
-.member-list {
+/* Team members: two columns of compact rows (96 px photo left, details right).
+   Approved by Philippe 2026-11-25 to cut white space. */
+.member-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2.5rem;
   margin-top: 0.4rem;
 }
 
 .member-row {
   display: grid;
-  grid-template-columns: 150px 1fr;
-  gap: 1.7rem;
+  grid-template-columns: 96px 1fr;
+  gap: 1.1rem;
   align-items: start;
-  padding: 1.5rem 0;
+  padding: 1rem 0;
   border-bottom: 1px solid var(--line);
-}
-
-.member-row:last-child {
-  border-bottom: none;
 }
 
 /* Text-only row (summer students: no photo) */
 .member-row--compact {
   grid-template-columns: 1fr;
-  padding: 1.1rem 0;
 }
 
 .member-row img {
@@ -420,6 +419,9 @@ a:hover {
   list-style: none;
   padding: 0;
   margin: 1rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2.5rem;
 }
 
 .alumni-list li {
@@ -573,9 +575,18 @@ a:hover {
     grid-template-columns: 1fr;
   }
 
+  .member-grid,
+  .alumni-list {
+    grid-template-columns: 1fr;
+  }
+
   .member-row {
-    grid-template-columns: 110px 1fr;
-    gap: 1.1rem;
+    grid-template-columns: 80px 1fr;
+    gap: 1rem;
+  }
+
+  .member-row--compact {
+    grid-template-columns: 1fr;
   }
 
   .research-area img {

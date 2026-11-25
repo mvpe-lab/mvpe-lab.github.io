@@ -81,10 +81,10 @@ const alumni = people.filter((p) => p.data.role === 'Alumni').sort(byOrder);
       {grouped.map(({ label, members }) => (
         <>
           <h3 class="year-heading">{label}</h3>
-          <div class="member-list">
+          <div class="member-grid">
             {members.map(({ p, Content }) => (
               <div class="member-row">
-                <img src={p.data.photo ?? PLACEHOLDER} alt={p.data.name} loading="lazy" />
+                <img src={p.data.photo ?? PLACEHOLDER} alt={p.data.name} width="96" height="96" loading="lazy" />
                 <div>
                   <h3>
                     {p.data.website ? (
